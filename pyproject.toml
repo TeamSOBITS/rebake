@@ -46,4 +46,4 @@ exclude = []
 disable_error_code = ["import-untyped"]
 
 [tool.uv.sources]
-airoa-metadata = { git = "https://github.com/airoa-org/airoa-metadata.git" }
+airoa-metadata = { git = "https://github.com/TeamSOBITS/airoa-metadata.git" }
