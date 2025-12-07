@@ -223,10 +223,10 @@ def load_hsr_episodes(
             dataset.meta.add_task(task.text[0])
 
     # get load segments
-    load_segments = [s for s in metadata.run.segments if not s.is_composite]
+    load_segments = [s for s in metadata.run.segments]
     if not load_segments:
         raise ValueError("No segments found")
-    load_composite_segments = [s for s in metadata.run.segments if s.is_composite]
+    load_composite_segments = [s for s in metadata.run.segments]
     if not load_composite_segments:
         raise ValueError("No composite segments found")
     if len(load_composite_segments) > 1:
