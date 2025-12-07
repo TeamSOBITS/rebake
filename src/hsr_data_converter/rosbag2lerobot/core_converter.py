@@ -407,19 +407,19 @@ def _convert_metadata_to_v1_0(metadata: Metadata) -> MetadataV1_0:
     template = task_ent.get("template", {})
     description = template.get("description", "")
     # check if the last segment is missing:
-    if segs[0]["start_time"] >= 100000:
-        ts = 0.0
-    if segs[-1]["start_time"] >= segs[0]["end_time"]:
-        segs.append(
-            {
-                "start_time": segs[0]["start_time"] + ts,
-                "end_time": segs[-1]["end_time"] + ts,
-                "instructions_index": len(out["instructions"]),
-                "has_suboptimal": False,  # Assuming that it is false
-                "is_directed": True,
-            }
-        )
-        out["instructions"].append([description])
+    # if segs[0]["start_time"] >= 100000:
+    #     ts = 0.0
+    # if segs[-1]["start_time"] >= segs[0]["end_time"]:
+    #     segs.append(
+    #         {
+    #             "start_time": segs[0]["start_time"] + ts,
+    #             "end_time": segs[-1]["end_time"] + ts,
+    #             "instructions_index": len(out["instructions"]),
+    #             "has_suboptimal": False,  # Assuming that it is false
+    #             "is_directed": True,
+    #         }
+    #     )
+    #     out["instructions"].append([description])
 
     out["segments"] = segs
 
