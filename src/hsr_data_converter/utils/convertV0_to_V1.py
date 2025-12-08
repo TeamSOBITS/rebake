@@ -46,7 +46,7 @@ def convert_dataset(args: CLIArgs) -> None:
         ):
             # Prepare V1 meta
             metaV1_dict = metaV0_dict.copy()
-            metaV1_dict["version"] = "0.1"
+            metaV1_dict["version"] = "1.0"
             metaV1_dict["bag_path"] = bag_path.name
 
             # Create output subdirectory

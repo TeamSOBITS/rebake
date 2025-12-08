@@ -59,11 +59,11 @@ def _convert_individual_rosbag_to_lerobot_format(
         print(f"[ERROR] No rosbag folders found in {raw_dir}")
         return None
 
-    pipeline_git_hash = os.getenv("GIT_HASH")
-    pipeline_git_branch = os.getenv("GIT_BRANCH")
-    if pipeline_git_hash is None or pipeline_git_branch is None:
-        print("[ERROR] Environment variables GIT_HASH and GIT_BRANCH are not defined")
-        return None
+    # pipeline_git_hash = os.getenv("GIT_HASH")
+    # pipeline_git_branch = os.getenv("GIT_BRANCH")
+    # if pipeline_git_hash is None or pipeline_git_branch is None:
+    #     print("[ERROR] Environment variables GIT_HASH and GIT_BRANCH are not defined")
+    #     return None
 
     # iterate over each subdirectory
     new_data_for_episodes_jsonl = {}
@@ -146,8 +146,8 @@ def _convert_individual_rosbag_to_lerobot_format(
                 metadata,
                 task_type,
                 task_success,
-                pipeline_git_hash,
-                pipeline_git_branch,
+                # pipeline_git_hash,
+                # pipeline_git_branch,
             )
 
             print(
@@ -175,11 +175,11 @@ def _convert_aggregate_rosbag_to_lerobot_format(
     # get subdirectories
     rosbag_dirs = [d for d in raw_dir.iterdir() if d.is_dir()]
 
-    pipeline_git_hash = os.getenv("GIT_HASH")
-    pipeline_git_branch = os.getenv("GIT_BRANCH")
-    if pipeline_git_hash is None or pipeline_git_branch is None:
-        print("[ERROR] Environment variables GIT_HASH and GIT_BRANCH are not defined")
-        return None
+    # pipeline_git_hash = os.getenv("GIT_HASH")
+    # pipeline_git_branch = os.getenv("GIT_BRANCH")
+    # if pipeline_git_hash is None or pipeline_git_branch is None:
+    #     print("[ERROR] Environment variables GIT_HASH and GIT_BRANCH are not defined")
+    #     return None
 
     # update video.fps in hsr_features with provided fps
     for feature in hsr_features.values():
@@ -270,8 +270,8 @@ def _convert_aggregate_rosbag_to_lerobot_format(
                 metadata,
                 task_type,
                 task_success,
-                pipeline_git_hash,
-                pipeline_git_branch,
+                # pipeline_git_hash,
+                # pipeline_git_branch,
             )
 
             print(
@@ -301,8 +301,8 @@ def _create_episodes_info(
     metadata: Metadata,
     task_type: str,
     task_success: bool,
-    pipeline_git_hash: str,
-    pipeline_git_branch: str,
+    # pipeline_git_hash: str,
+    # pipeline_git_branch: str,
 ) -> dict[str, Any]:
     """Create episode information from metadata."""
     metadata_v1_0 = _convert_metadata_to_v1_0(metadata)
@@ -327,8 +327,8 @@ def _create_episodes_info(
         "git_branch": metadata_v1_0.git_branch,
         "interface_git_hash": metadata_v1_0.interface_git_hash,
         "interface_git_branch": metadata_v1_0.interface_git_branch,
-        "pipeline_git_hash": pipeline_git_hash,
-        "pipeline_git_branch": pipeline_git_branch,
+        # "pipeline_git_hash": pipeline_git_hash,
+        # "pipeline_git_branch": pipeline_git_branch,
         "label": metadata_v1_0.label,
         "hsr_id": metadata_v1_0.hsr_id,
         "task_type": task_type,
@@ -407,19 +407,19 @@ def _convert_metadata_to_v1_0(metadata: Metadata) -> MetadataV1_0:
     template = task_ent.get("template", {})
     description = template.get("description", "")
     # check if the last segment is missing:
-    if segs[0]["start_time"] >= 100000:
-        ts = 0.0
-    if segs[-1]["start_time"] >= segs[0]["end_time"]:
-        segs.append(
-            {
-                "start_time": segs[0]["start_time"] + ts,
-                "end_time": segs[-1]["end_time"] + ts,
-                "instructions_index": len(out["instructions"]),
-                "has_suboptimal": False,  # Assuming that it is false
-                "is_directed": True,
-            }
-        )
-        out["instructions"].append([description])
+    # if segs[0]["start_time"] >= 100000:
+    #     ts = 0.0
+    # if segs[-1]["start_time"] >= segs[0]["end_time"]:
+    #     segs.append(
+    #         {
+    #             "start_time": segs[0]["start_time"] + ts,
+    #             "end_time": segs[-1]["end_time"] + ts,
+    #             "instructions_index": len(out["instructions"]),
+    #             "has_suboptimal": False,  # Assuming that it is false
+    #             "is_directed": True,
+    #         }
+    #     )
+    #     out["instructions"].append([description])
 
     out["segments"] = segs
 
