@@ -187,37 +187,38 @@ class RecordedTopics:
 
     @property
     def abs_gripper_action(self) -> Tuple[int | None, np.ndarray | None]:
-        # CAUTION: prioritize open action over close action
-        if (
-            self._gripper_controller_command is None
-            and self._gripper_controller_grasp_command is None
-        ):  # open and close action are None
-            return None, None
-        elif self._gripper_controller_command is not None:  # open action is available
-            timestamp = self._gripper_controller_command_timestamp
-            return timestamp, np.array([GRIPPER_OPEN_ACTION])
-        elif (
-            self._gripper_controller_grasp_command is not None
-        ):  # close action is available
-            timestamp = self._gripper_controller_grasp_command_timestamp
-            return timestamp, np.array([GRIPPER_CLOSE_ACTION])
+        open_ts = self._gripper_controller_command_timestamp
+        close_ts = self._gripper_controller_grasp_command_timestamp
 
-        # This code should never be reached due to the conditions above
-        raise RuntimeError("Unexpected state in abs_gripper_action")
+        if open_ts is None and close_ts is None:
+            return None, None
+        elif open_ts is not None and close_ts is not None:
+            # use whichever command arrived most recently
+            if open_ts >= close_ts:
+                return open_ts, np.array([GRIPPER_OPEN_ACTION])
+            else:
+                return close_ts, np.array([GRIPPER_CLOSE_ACTION])
+        elif open_ts is not None:
+            return open_ts, np.array([GRIPPER_OPEN_ACTION])
+        else:
+            return close_ts, np.array([GRIPPER_CLOSE_ACTION])
 
     @property
     def abs_gripper_name(self) -> List[str] | None:
-        if (
-            self._gripper_controller_command is None
-            and self._gripper_controller_grasp_command is None
-        ):  # open and close action are None
+        open_ts = self._gripper_controller_command_timestamp
+        close_ts = self._gripper_controller_grasp_command_timestamp
+
+        if open_ts is None and close_ts is None:
             return None
-        elif self._gripper_controller_command is not None:  # open action is available
+        elif open_ts is not None and close_ts is not None:
+            if open_ts >= close_ts:
+                return self._gripper_controller_command.joint_names
+            else:
+                return ["hand_motor_joint"]
+        elif open_ts is not None:
             return self._gripper_controller_command.joint_names
         else:
-            return [
-                "hand_motor_joint"
-            ]  # return hard-coded name for close action because the gripper_controller_grasp_command does not have joint_name.
+            return ["hand_motor_joint"]
 
     @property
     def abs_head_action(self) -> Tuple[int | None, np.ndarray | None]:
